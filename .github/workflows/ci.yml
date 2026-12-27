@@ -1,4 +1,3 @@
-
 name: TicketRouter CI
 
 on:
@@ -33,7 +32,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-serve.txt
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install "pytest>=8.0" "httpx>=0.27"
+          pip install "pytest>=8.0" "httpx>=0.27" pandas scikit-learn
 
       - name: Compile backend and model code
         run: python -m compileall -q app src
@@ -101,6 +100,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-serve.txt
           pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install pandas scikit-learn
           python -m src.prepare
           python -m src.train
 
